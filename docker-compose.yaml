@@ -34,13 +34,6 @@ services:
     ports:
       - "7074:7070"
 
-  # backend5:
-  #   build: ./cpp-server
-  #   restart: always
-  #   environment:
-  #     PORT: 7070
-  #   ports:
-  #     - "7075:7070"
   backend6:
     build: ./go-server
     restart: always
@@ -50,16 +43,13 @@ services:
       - "7076:7070"
 
   loadbalancer:
-    image: nginx:alpine
+    build: ./java-load-balancer
     restart: always
     ports:
-      - 7070:80
+      - "7070:7070"
     depends_on:
       - backend1
       - backend2
       - backend3
       - backend4
-      # - backend5
       - backend6
-    volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf
